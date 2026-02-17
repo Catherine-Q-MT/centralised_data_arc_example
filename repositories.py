@@ -1,6 +1,6 @@
 from typing import List, Optional
 from schemas import Company
-from data_sources import get_all_companies
+from data_ingestion import get_all_companies
 
 class CompanyRepository:
     def get_all(self) -> List[Company]:
