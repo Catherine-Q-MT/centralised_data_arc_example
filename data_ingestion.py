@@ -4,16 +4,16 @@ import re
 import os
 
 # Import raw data sources
-from centralised_data_arc.data_sources.data_source_a import get_companies_a
-from centralised_data_arc.data_sources.data_source_b import get_companies_b
-from centralised_data_arc.data_sources.data_source_c import get_companies_c
+from data_sources.data_source_a import get_companies_a
+from data_sources.data_source_b import get_companies_b
+from data_sources.data_source_c import get_companies_c
 
 # Import schemas
-from centralised_data_arc.schemas import Company
+from schemas import Company
 
 
 # --- Helper functions for data transformation ---
-def parse_address_c(full_address: str) -> Dict[str, Optional[str]]:
+def parse_address_c(full_address: str) -> Dict[str, Any]:
     """Parses full_address from source C into address, city, zip_code, country."""
     parts = [p.strip() for p in full_address.split(',')]
     address = parts[0] if len(parts) > 0 else None
@@ -22,7 +22,7 @@ def parse_address_c(full_address: str) -> Dict[str, Optional[str]]:
     country = parts[3] if len(parts) > 3 else None
     return {"address": address, "city": city, "zip_code": zip_code, "country": country}
 
-def parse_currency_string(currency_str: str) -> Optional[float]:
+def parse_currency_string(currency_str: str) -> float | None:
     """Converts strings like '1M', '10B', '50M' to float."""
     if not isinstance(currency_str, str):
         return None
@@ -46,7 +46,7 @@ def transform_company_data(raw_data: List[Dict[str, Any]]) -> List[Company]:
     for item in raw_data:
         company_id = None
         name = None
-        address_info = {"address": None, "city": None, "zip_code": None, "country": None}
+        address_info: Dict[str, Any] = {"address": None, "city": None, "zip_code": None, "country": None}
 
         # Handle Source A
         if "company_id" in item:

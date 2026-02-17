@@ -40,10 +40,10 @@ These instructions will get you a copy of the project up and running on your loc
 ### Build and Run with Docker
 
 1.  **Navigate to the project directory**:
-    Make sure you are in the `centralised_data_arc` directory, which contains the `Dockerfile`.
+    Make sure you are in the `centralised_data_arc_example` directory, which contains the `Dockerfile`.
 
     ```bash
-    cd centralised_data_arc
+    cd centralised_data_arc_example
     ```
 
 2.  **Build the Docker image**:
@@ -66,7 +66,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 1.  **Navigate to the project directory**:
     ```bash
-    cd centralised_data_arc
+    cd centralised_data_arc_example
     ```
 
 2.  **Create and activate a virtual environment with uv**:
